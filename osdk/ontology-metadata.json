@@ -1,0 +1,2421 @@
+{
+  "actionTypes": {
+    "cross-reference-kanae": {
+      "apiName": "cross-reference-kanae",
+      "description": "Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).",
+      "displayName": "Cross-Reference Kanae",
+      "operations": [
+        {
+          "objectTypeApiName": "ObservationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "cellId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crossRefHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossRefHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "indicatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndicatorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isNormalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsNormalized",
+          "required": true,
+          "typeClasses": []
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "observedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "regionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.cross-reference-kanae",
+      "status": "ACTIVE"
+    },
+    "deactivate-charter-gate": {
+      "apiName": "deactivate-charter-gate",
+      "description": "Deactivates a charter gate pending ADR review or charter amendment.",
+      "displayName": "Deactivate Charter Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "CharterGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "adrReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdrReference",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateName",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isBlocking": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBlocking",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deactivate-charter-gate",
+      "status": "ACTIVE"
+    },
+    "deploy-mesh-cell": {
+      "apiName": "deploy-mesh-cell",
+      "description": "Deploys or activates a Kotoba mesh cell within the KSE topology.",
+      "displayName": "Deploy Mesh Cell",
+      "operations": [
+        {
+          "objectTypeApiName": "MeshCell",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "cellId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellId",
+          "required": true,
+          "typeClasses": []
+        },
+        "cellName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellName",
+          "required": true,
+          "typeClasses": []
+        },
+        "cellScale": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CellScale",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "placementZone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlacementZone",
+          "required": true,
+          "typeClasses": []
+        },
+        "requiredCapabilities": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequiredCapabilities",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deploy-mesh-cell",
+      "status": "ACTIVE"
+    },
+    "register-inequality-indicator": {
+      "apiName": "register-inequality-indicator",
+      "description": "Registers a new inequality indicator as a content-addressed Datom with normalized concept set.",
+      "displayName": "Register Inequality Indicator",
+      "operations": [
+        {
+          "objectTypeApiName": "InequalityIndicator",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "indicatorCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndicatorCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "indicatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndicatorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "indicatorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndicatorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "isProvisional": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsProvisional",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "unit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Unit",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "value": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Value",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-inequality-indicator",
+      "status": "ACTIVE"
+    },
+    "sync-data-source": {
+      "apiName": "sync-data-source",
+      "description": "Triggers a read-only ingestion cycle from the specified published data source.",
+      "displayName": "Sync Data Source",
+      "operations": [
+        {
+          "objectTypeApiName": "DataSource",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastSyncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSyncedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceName",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceTier",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sync-data-source",
+      "status": "ACTIVE"
+    },
+    "validate-observation": {
+      "apiName": "validate-observation",
+      "description": "Runs charter gate validation on a pending observation before Datom registration.",
+      "displayName": "Validate Observation",
+      "operations": [
+        {
+          "objectTypeApiName": "ObservationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "cellId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crossRefHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossRefHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "indicatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndicatorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isNormalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsNormalized",
+          "required": true,
+          "typeClasses": []
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "observedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "regionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-observation",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-narashi under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CharterGate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "guardedObservations",
+          "cardinality": "MANY",
+          "displayName": "guardedObservations",
+          "linkTypeRid": "ri.CharterGate.gate-guards-observation.ObservationRecord",
+          "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CharterGate",
+        "datasources": [],
+        "description": "A governance gate derived from the actor charter that validates observations before they are registered as Datoms.",
+        "displayName": "Charter Gate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "properties": {
+          "adrReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdrReference",
+            "rid": "ri.CharterGate.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CharterGate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CharterGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateDescription",
+            "rid": "ri.CharterGate.gateDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.CharterGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateName",
+            "rid": "ri.CharterGate.gateName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CharterGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBlocking": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBlocking",
+            "rid": "ri.CharterGate.isBlocking",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CharterGate.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CharterGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CharterGate",
+        "status": "ACTIVE",
+        "titleProperty": "gateId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DataSource": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.DataSource.source-provides-observation.ObservationRecord",
+          "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DataSource",
+        "datasources": [],
+        "description": "A published data source (World Bank, UN Statistics Division, Our World in Data) from which inequality indicators are read.",
+        "displayName": "Data Source",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "sourceId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DataSource.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DataSource.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DataSource.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DataSource.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.DataSource.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSyncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSyncedAt",
+            "rid": "ri.DataSource.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceId",
+            "rid": "ri.DataSource.sourceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceName",
+            "rid": "ri.DataSource.sourceName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceTier",
+            "rid": "ri.DataSource.sourceTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.DataSource.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DataSource.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DataSource.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DataSource",
+        "status": "ACTIVE",
+        "titleProperty": "sourceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "GeographicRegion": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.GeographicRegion.region-observation.ObservationRecord",
+          "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "GeographicRegion",
+        "datasources": [],
+        "description": "A geographic or jurisdictional region for which inequality indicators are observed.",
+        "displayName": "Geographic Region",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "regionId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.GeographicRegion.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GeographicRegion.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.GeographicRegion.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.GeographicRegion.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isoCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsoCode",
+            "rid": "ri.GeographicRegion.isoCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionLevel",
+            "rid": "ri.GeographicRegion.jurisdictionLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "populationEstimate": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PopulationEstimate",
+            "rid": "ri.GeographicRegion.populationEstimate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionId",
+            "rid": "ri.GeographicRegion.regionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionName",
+            "rid": "ri.GeographicRegion.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GeographicRegion.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.GeographicRegion.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.GeographicRegion",
+        "status": "ACTIVE",
+        "titleProperty": "regionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "InequalityIndicator": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.InequalityIndicator.indicator-observation.ObservationRecord",
+          "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "InequalityIndicator",
+        "datasources": [],
+        "description": "A normalized inequality metric (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) registered as a content-addressed Datom.",
+        "displayName": "Inequality Indicator",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "indicatorId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.InequalityIndicator.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.InequalityIndicator.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.InequalityIndicator.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.InequalityIndicator.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "indicatorCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndicatorCategory",
+            "rid": "ri.InequalityIndicator.indicatorCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "indicatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndicatorId",
+            "rid": "ri.InequalityIndicator.indicatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "indicatorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndicatorName",
+            "rid": "ri.InequalityIndicator.indicatorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isProvisional": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsProvisional",
+            "rid": "ri.InequalityIndicator.isProvisional",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ObservationTimestamp",
+            "rid": "ri.InequalityIndicator.observationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Unit",
+            "rid": "ri.InequalityIndicator.unit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.InequalityIndicator.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.InequalityIndicator.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "value": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Value",
+            "rid": "ri.InequalityIndicator.value",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.InequalityIndicator",
+        "status": "ACTIVE",
+        "titleProperty": "indicatorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "MeshCell": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "processedObservations",
+          "cardinality": "MANY",
+          "displayName": "processedObservations",
+          "linkTypeRid": "ri.MeshCell.cell-processes-observation.ObservationRecord",
+          "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "MeshCell",
+        "datasources": [],
+        "description": "A Kotoba mesh cell that processes inequality observation data within the KSE (Knowledge State Engine) topology.",
+        "displayName": "Mesh Cell",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "cellId",
+        "properties": {
+          "cellId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellId",
+            "rid": "ri.MeshCell.cellId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellName",
+            "rid": "ri.MeshCell.cellName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellScale": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CellScale",
+            "rid": "ri.MeshCell.cellScale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.MeshCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.MeshCell.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.MeshCell.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.MeshCell.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.MeshCell.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "placementZone": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlacementZone",
+            "rid": "ri.MeshCell.placementZone",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredCapabilities": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequiredCapabilities",
+            "rid": "ri.MeshCell.requiredCapabilities",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.MeshCell.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.MeshCell.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.MeshCell",
+        "status": "ACTIVE",
+        "titleProperty": "cellId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ObservationRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "indicator",
+          "cardinality": "ONE",
+          "displayName": "indicator",
+          "foreignKeyPropertyApiName": "indicatorId",
+          "linkTypeRid": "ri.InequalityIndicator.indicator-observation.ObservationRecord",
+          "objectTypeApiName": "InequalityIndicator",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "source",
+          "cardinality": "ONE",
+          "displayName": "source",
+          "foreignKeyPropertyApiName": "sourceId",
+          "linkTypeRid": "ri.DataSource.source-provides-observation.ObservationRecord",
+          "objectTypeApiName": "DataSource",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "region",
+          "cardinality": "ONE",
+          "displayName": "region",
+          "foreignKeyPropertyApiName": "regionId",
+          "linkTypeRid": "ri.GeographicRegion.region-observation.ObservationRecord",
+          "objectTypeApiName": "GeographicRegion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "cell",
+          "cardinality": "ONE",
+          "displayName": "cell",
+          "foreignKeyPropertyApiName": "cellId",
+          "linkTypeRid": "ri.MeshCell.cell-processes-observation.ObservationRecord",
+          "objectTypeApiName": "MeshCell",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gate",
+          "cardinality": "ONE",
+          "displayName": "gate",
+          "foreignKeyPropertyApiName": "gateId",
+          "linkTypeRid": "ri.CharterGate.gate-guards-observation.ObservationRecord",
+          "objectTypeApiName": "CharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ObservationRecord",
+        "datasources": [],
+        "description": "A single observation linking an inequality indicator to a geographic region and data source at a point in time.",
+        "displayName": "Observation Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "observationId",
+        "properties": {
+          "cellId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellId",
+            "rid": "ri.ObservationRecord.cellId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.ObservationRecord.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ObservationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crossRefHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrossRefHash",
+            "rid": "ri.ObservationRecord.crossRefHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ObservationRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ObservationRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.ObservationRecord.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ObservationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "indicatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndicatorId",
+            "rid": "ri.ObservationRecord.indicatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isNormalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsNormalized",
+            "rid": "ri.ObservationRecord.isNormalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.ObservationRecord.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ObservedAt",
+            "rid": "ri.ObservationRecord.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionId",
+            "rid": "ri.ObservationRecord.regionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceId",
+            "rid": "ri.ObservationRecord.sourceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ObservationRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ObservationRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ObservationRecord",
+        "status": "ACTIVE",
+        "titleProperty": "observationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiNarashi",
+    "description": "A domain ontology for registering, normalizing, and cross-referencing global economic-inequality indicators (Gini, poverty headcount, income share, SDG 10) as content-addressed Datoms across multiple",
+    "displayName": "Narashi Inequality Observation Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-narashi-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-narashi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNarashi",
+  "ontologySha256": "7787955c39f8eb1854dd76377e6d28a9bc44ea56a48dfb813aff9f615c0fc633",
+  "ontologyMetadataSha256": "f77832b26789e7bb2e9db50f8cb3b54fa5da73114343dc190925eafec7deb8d9",
+  "sdkTreeSha256": "b49212ef7c48a144bf980ee28fedce81ba58583d0161ccf4ae445ce42213dd3a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4e1fb8ab9404beb9526f790bc3b852898cb447a30e32557da20669eaecede958"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6206d43cd2266af56b5e79511edf7df80852650a1cd5881c22aa4854163abf12"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c319303b91eeba08b049bf5174ca2ec22420b48884dd440124f1a972a12d96e1"
+    },
+    {
+      "path": "sdk/ontology/actions/crossReferenceKanae.ts",
+      "sha256": "16d9d80c6fa8940e447da94e29dc0330525b39942ae4638025cea43e59ada3b0"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateCharterGate.ts",
+      "sha256": "2c72e511cb2cae93bdc21f12364198c7ff18cdd2245f87c83a0662f4d719e05b"
+    },
+    {
+      "path": "sdk/ontology/actions/deployMeshCell.ts",
+      "sha256": "61994ff44e6a44d3c78f52669d1505b16be699040d736c15d7bdc838684e6fec"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInequalityIndicator.ts",
+      "sha256": "958df1342f42d9c83e5dd57740e47ae60d6f65e4b4b7c2389bf0015c03f6a29f"
+    },
+    {
+      "path": "sdk/ontology/actions/syncDataSource.ts",
+      "sha256": "5003ebbdc9e2463736a764a188b51f27b22c08195a9582d9f1f60f422f145205"
+    },
+    {
+      "path": "sdk/ontology/actions/validateObservation.ts",
+      "sha256": "085bbaa5e2d00005916516cbe0399dc1d8abbea050d9a5d26ae869c65d41371f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a759124e72d517ade51ed4598d49e23484347f5bdff6a0036595a0b25ae4adbb"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "05221317977c447e9f25b1d23e2eb70ac289a78457f18313dd613511aec95c82"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterGate.ts",
+      "sha256": "e47a932d630a08cd4f62f6cf296678cda4b508bb8ed3bc8517d0dbf6e7bb80f9"
+    },
+    {
+      "path": "sdk/ontology/objects/DataSource.ts",
+      "sha256": "248a8fce2072fd256379faa6292cf7ae64c04cfdceae001b57073bd6aaba364c"
+    },
+    {
+      "path": "sdk/ontology/objects/GeographicRegion.ts",
+      "sha256": "73649935a4f943aaada0127ecf514cb6e93079bc67a25e522e100a5bac881b04"
+    },
+    {
+      "path": "sdk/ontology/objects/InequalityIndicator.ts",
+      "sha256": "9218f69b02efe67a95117d7d73805c5b7d7207d68c1f16dd77876cd8178b06b9"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshCell.ts",
+      "sha256": "e8833c145b0126b459371c83b9fcb512ff5360204a5f9d9da06ec9f7e50012b9"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservationRecord.ts",
+      "sha256": "d6f6ab25bfec7031ddefcd41a9d5368d22f6a03b040740e6ff54714c7d3571a7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

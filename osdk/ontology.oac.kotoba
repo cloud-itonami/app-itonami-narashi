@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-narashi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.narashiinequalityobservation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-narashi")
+  (:iri-base "https://itonami.cloud/ns/narashi-inequality-observation#")
+
+  (class :narashi-inequality-observation/InequalityIndicator
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/indicatorId)
+    (:required [:narashi-inequality-observation/indicatorId :narashi-inequality-observation/indicatorName :narashi-inequality-observation/indicatorCategory :narashi-inequality-observation/value :narashi-inequality-observation/unit :narashi-inequality-observation/observationTimestamp :narashi-inequality-observation/isProvisional])
+    (:invariant "Every InequalityIndicator must resolve to exactly one canonical concept in the normalized set; no indicator may exist without a concept bind")
+    (:meaning "Canonical concept set for normalizing inequality metrics across sources"))
+
+  (class :narashi-inequality-observation/DataSource
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/sourceId)
+    (:required [:narashi-inequality-observation/sourceId :narashi-inequality-observation/sourceName :narashi-inequality-observation/sourceUrl :narashi-inequality-observation/sourceTier :narashi-inequality-observation/lastSyncedAt :narashi-inequality-observation/isActive])
+    (:invariant "Each ObservationRecord must be uniquely identified by its content hash; duplicate observations with identical source, region, and timestamp")
+    (:meaning "Content-addressed Datom representation of a single inequality observation"))
+
+  (class :narashi-inequality-observation/GeographicRegion
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/regionId)
+    (:required [:narashi-inequality-observation/regionId :narashi-inequality-observation/regionName :narashi-inequality-observation/isoCode :narashi-inequality-observation/populationEstimate :narashi-inequality-observation/jurisdictionLevel])
+    (:invariant "A DataSource must have exactly one active trust tier; observations from lower-tier sources must carry reduced confidence scores.")
+    (:meaning "Trust tier classification governing ingestion priority and confidence weighting"))
+
+  (class :narashi-inequality-observation/ObservationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/observationId)
+    (:required [:narashi-inequality-observation/observationId :narashi-inequality-observation/observedAt :narashi-inequality-observation/confidenceScore :narashi-inequality-observation/isNormalized :narashi-inequality-observation/crossRefHash :narashi-inequality-observation/indicatorId :narashi-inequality-observation/sourceId :narashi-inequality-observation/regionId :narashi-inequality-observation/cellId :narashi-inequality-observation/gateId])
+    (:invariant "A MeshCell must declare a valid placement zone and required capabilities before activation; cells without declared capabilities must remain")
+    (:meaning "KSE topology placement rules for Kotoba mesh cells"))
+
+  (class :narashi-inequality-observation/MeshCell
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/cellId)
+    (:required [:narashi-inequality-observation/cellId :narashi-inequality-observation/cellName :narashi-inequality-observation/cellScale :narashi-inequality-observation/placementZone :narashi-inequality-observation/requiredCapabilities :narashi-inequality-observation/isActive])
+    (:invariant "No ObservationRecord may be registered as a Datom if any blocking CharterGate associated with it has not been satisfied.")
+    (:meaning "Governance invariants derived from the actor charter (ADR-2607101800)"))
+
+  (class :narashi-inequality-observation/CharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:narashi-inequality-observation/DomainGovernedArtifact])
+    (:primary-key :narashi-inequality-observation/gateId)
+    (:required [:narashi-inequality-observation/gateId :narashi-inequality-observation/gateName :narashi-inequality-observation/gateDescription :narashi-inequality-observation/isBlocking :narashi-inequality-observation/adrReference])
+    (:invariant "Any observation or action that implies redistribution mechanism design must be rejected by the Non-Goal gate; this invariant is immutable an")
+    (:meaning "Immutable rejection of fiat-replacement UBI and state-welfare redistribution"))
+
+  (relation :narashi-inequality-observation/indicatorObservation
+    (:from :narashi-inequality-observation/InequalityIndicator)
+    (:to :narashi-inequality-observation/ObservationRecord)
+    (:foreign-key :narashi-inequality-observation/indicatorId))
+
+  (relation :narashi-inequality-observation/sourceProvidesObservation
+    (:from :narashi-inequality-observation/DataSource)
+    (:to :narashi-inequality-observation/ObservationRecord)
+    (:foreign-key :narashi-inequality-observation/sourceId))
+
+  (relation :narashi-inequality-observation/regionObservation
+    (:from :narashi-inequality-observation/GeographicRegion)
+    (:to :narashi-inequality-observation/ObservationRecord)
+    (:foreign-key :narashi-inequality-observation/regionId))
+
+  (relation :narashi-inequality-observation/cellProcessesObservation
+    (:from :narashi-inequality-observation/MeshCell)
+    (:to :narashi-inequality-observation/ObservationRecord)
+    (:foreign-key :narashi-inequality-observation/cellId))
+
+  (relation :narashi-inequality-observation/gateGuardsObservation
+    (:from :narashi-inequality-observation/CharterGate)
+    (:to :narashi-inequality-observation/ObservationRecord)
+    (:foreign-key :narashi-inequality-observation/gateId))
+
+  (action :narashi-inequality-observation/register-inequality-indicator
+    (:target :narashi-inequality-observation/InequalityIndicator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new inequality indicator as a content-addressed Datom with normalized concept set."))
+
+  (action :narashi-inequality-observation/sync-data-source
+    (:target :narashi-inequality-observation/DataSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a read-only ingestion cycle from the specified published data source."))
+
+  (action :narashi-inequality-observation/validate-observation
+    (:target :narashi-inequality-observation/ObservationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs charter gate validation on a pending observation before Datom registration."))
+
+  (action :narashi-inequality-observation/deploy-mesh-cell
+    (:target :narashi-inequality-observation/MeshCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploys or activates a Kotoba mesh cell within the KSE topology."))
+
+  (action :narashi-inequality-observation/cross-reference-kanae
+    (:target :narashi-inequality-observation/ObservationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory)."))
+
+  (action :narashi-inequality-observation/deactivate-charter-gate
+    (:target :narashi-inequality-observation/CharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivates a charter gate pending ADR review or charter amendment."))
+
+)
