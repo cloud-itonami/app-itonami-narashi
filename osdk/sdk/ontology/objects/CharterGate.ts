@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservationRecord } from './ObservationRecord.js';
+import type { MeshCell } from './MeshCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,51 @@ import type {
 
 export namespace CharterGate {
   export type PropertyKeys =
+    | 'activatedAt'
     | 'adrReference'
+    | 'canonicalTargetId'
+    | 'charterGateId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateDescription'
-    | 'gateId'
     | 'gateName'
     | 'governanceStatus'
-    | 'isBlocking'
+    | 'isActive'
+    | 'isRequired'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guardedObservations: ObservationRecord.ObjectSet;
+    readonly gatedMeshCells: MeshCell.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AdrReference'
      */
     readonly adrReference: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterGateId'
+     */
+    readonly charterGateId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,18 +83,6 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateDescription'
-     */
-    readonly gateDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GateName'
      */
     readonly gateName: $PropType['string'] | undefined;
@@ -85,9 +95,27 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsActive'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRequired'
+     */
+    readonly isRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface CharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'charterGateId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CharterGate.ObjectSet;
     props: CharterGate.Props;
     linksType: CharterGate.Links;
     strictProps: CharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'charterGateId';
     apiName: 'CharterGate';
-    description: 'A governance gate derived from the actor charter that validates observations before they are registered as Datoms.';
+    description: 'A governance gate that must be satisfied before observations or mesh deployments are admitted into the narashi ontology, enforcing ADR-2607101800 and Tier-B actor constraints.';
     displayName: 'Charter Gate';
     icon: {
       type: 'blueprint';
@@ -139,24 +167,42 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guardedObservations: $ObjectMetadata.Link<ObservationRecord, true>;
+      gatedMeshCells: $ObjectMetadata.Link<MeshCell, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'charterGateId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AdrReference'
        */
       adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterGateId'
+       */
+      charterGateId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,18 +224,6 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateDescription'
-       */
-      gateDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GateName'
        */
       gateName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +236,27 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsActive'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRequired'
+       */
+      isRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.CharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'charterGateId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const CharterGate = {
   type: 'object',
   apiName: 'CharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'charterGateId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CharterGate',

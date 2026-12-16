@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployMeshCell {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     cellName: {
@@ -23,17 +23,29 @@ export namespace deployMeshCell {
       nullable: false;
       type: 'string';
     };
-    cellScale: {
-      displayName: 'CellScale';
+    charterGateId: {
+      displayName: 'CharterGateId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    deploymentStatus: {
+      displayName: 'DeploymentStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +65,35 @@ export namespace deployMeshCell {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    placementZone: {
-      displayName: 'PlacementZone';
+    meshCellId: {
+      displayName: 'MeshCellId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiredCapabilities: {
-      displayName: 'RequiredCapabilities';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scale: {
+      displayName: 'Scale';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,20 @@ export namespace deployMeshCell {
   };
 
   /**
-   * Deploys or activates a Kotoba mesh cell within the KSE topology.
+   * Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.
    */
   export interface Params {
-    readonly cellId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cellName: ActionParam.PrimitiveType<'string'>;
 
-    readonly cellScale: ActionParam.PrimitiveType<'integer'>;
+    readonly charterGateId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly deploymentStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +131,15 @@ export namespace deployMeshCell {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly placementZone: ActionParam.PrimitiveType<'string'>;
+    readonly meshCellId: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiredCapabilities?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scale: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace deployMeshCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploys or activates a Kotoba mesh cell within the KSE topology.
+     * Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployMeshCell.Params,
@@ -132,29 +164,33 @@ export namespace deployMeshCell {
 }
 
 /**
- * Deploys or activates a Kotoba mesh cell within the KSE topology.
+ * Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cellId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cellName
- * @param {ActionParam.PrimitiveType<"integer">} cellScale
+ * @param {ActionParam.PrimitiveType<"string">} [charterGateId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
+ * @param {ActionParam.PrimitiveType<"string">} deploymentStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} placementZone
- * @param {ActionParam.PrimitiveType<"string">} [requiredCapabilities]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} meshCellId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} scale
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployMeshCell extends ActionDefinition<deployMeshCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployMeshCell';
-    description: 'Deploys or activates a Kotoba mesh cell within the KSE topology.';
+    description: 'Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.';
     displayName: 'Deploy Mesh Cell';
     modifiedEntities: {
       MeshCell: {

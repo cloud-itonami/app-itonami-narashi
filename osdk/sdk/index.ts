@@ -15,8 +15,10 @@ export {
   CharterGate,
   DataSource,
   GeographicRegion,
+  RepositoryAnchor,
   InequalityIndicator,
   MeshCell,
+  SekaiShushuDomain,
   ObservationRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

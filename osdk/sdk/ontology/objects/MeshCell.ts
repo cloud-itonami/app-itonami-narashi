@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservationRecord } from './ObservationRecord.js';
+import type { GeographicRegion } from './GeographicRegion.js';
+import type { CharterGate } from './CharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,35 @@ import type {
 
 export namespace MeshCell {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'cellName'
-    | 'cellScale'
+    | 'charterGateId'
     | 'createdAt'
+    | 'deployedAt'
+    | 'deploymentStatus'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'placementZone'
-    | 'requiredCapabilities'
+    | 'isDeployed'
+    | 'meshCellId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scale'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedObservations: ObservationRecord.ObjectSet;
+    readonly coveredRegions: GeographicRegion.ObjectSet;
+    readonly gatingCharter: $SingleLinkAccessor<CharterGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +56,27 @@ export namespace MeshCell {
     /**
      *   property status: active
      *
-     *   display name: 'CellScale'
+     *   display name: 'CharterGateId'
      */
-    readonly cellScale: $PropType['integer'] | undefined;
+    readonly charterGateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentStatus'
+     */
+    readonly deploymentStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +98,33 @@ export namespace MeshCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsDeployed'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacementZone'
+     *   display name: 'MeshCellId'
      */
-    readonly placementZone: $PropType['string'] | undefined;
+    readonly meshCellId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequiredCapabilities'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiredCapabilities: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Scale'
+     */
+    readonly scale: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +158,16 @@ export interface MeshCell extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MeshCell';
-  primaryKeyApiName: 'cellId';
+  primaryKeyApiName: 'meshCellId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MeshCell.ObjectSet;
     props: MeshCell.Props;
     linksType: MeshCell.Links;
     strictProps: MeshCell.StrictProps;
-    requiredProps: 'cellId';
+    requiredProps: 'meshCellId';
     apiName: 'MeshCell';
-    description: 'A Kotoba mesh cell that processes inequality observation data within the KSE (Knowledge State Engine) topology.';
+    description: 'A Kotoba Mesh deployment cell that hosts observation processing for a geographic sub-region, deployed via the deployMeshCell action.';
     displayName: 'Mesh Cell';
     icon: {
       type: 'blueprint';
@@ -146,24 +176,25 @@ export interface MeshCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedObservations: $ObjectMetadata.Link<ObservationRecord, true>;
+      coveredRegions: $ObjectMetadata.Link<GeographicRegion, true>;
+      gatingCharter: $ObjectMetadata.Link<CharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'meshCellId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +204,27 @@ export interface MeshCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellScale'
+       *   display name: 'CharterGateId'
        */
-      cellScale: $PropertyDef<'integer', 'nullable', 'single'>;
+      charterGateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentStatus'
+       */
+      deploymentStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +246,33 @@ export interface MeshCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsDeployed'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacementZone'
+       *   display name: 'MeshCellId'
        */
-      placementZone: $PropertyDef<'string', 'nullable', 'single'>;
+      meshCellId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredCapabilities'
+       *   display name: 'OntologyVerificationState'
        */
-      requiredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Scale'
+       */
+      scale: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +288,7 @@ export interface MeshCell extends $ObjectTypeDefinition {
     };
     rid: 'ri.MeshCell';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'meshCellId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +298,7 @@ export const MeshCell = {
   type: 'object',
   apiName: 'MeshCell',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'meshCellId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MeshCell',

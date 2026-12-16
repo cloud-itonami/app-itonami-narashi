@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     adrReference: {
       displayName: 'AdrReference';
       multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    charterGateId: {
+      displayName: 'CharterGateId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,18 +53,6 @@ export namespace deactivateCharterGate {
       nullable: false;
       type: 'string';
     };
-    gateDescription: {
-      displayName: 'GateDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     gateName: {
       displayName: 'GateName';
       multiplicity: false;
@@ -59,11 +65,29 @@ export namespace deactivateCharterGate {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    isRequired: {
+      displayName: 'IsRequired';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,16 @@ export namespace deactivateCharterGate {
   };
 
   /**
-   * Deactivates a charter gate pending ADR review or charter amendment.
+   * Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.
    */
   export interface Params {
-    readonly adrReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly charterGateId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +121,17 @@ export namespace deactivateCharterGate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateDescription: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
-
     readonly gateName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly isRequired: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace deactivateCharterGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deactivates a charter gate pending ADR review or charter amendment.
+     * Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateCharterGate.Params,
@@ -124,28 +156,32 @@ export namespace deactivateCharterGate {
 }
 
 /**
- * Deactivates a charter gate pending ADR review or charter amendment.
+ * Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [adrReference]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} charterGateId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateDescription
- * @param {ActionParam.PrimitiveType<"string">} gateId
  * @param {ActionParam.PrimitiveType<"string">} gateName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isBlocking
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} isRequired
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateCharterGate extends ActionDefinition<deactivateCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateCharterGate';
-    description: 'Deactivates a charter gate pending ADR review or charter amendment.';
+    description: 'Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.';
     displayName: 'Deactivate Charter Gate';
     modifiedEntities: {
       CharterGate: {

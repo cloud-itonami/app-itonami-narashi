@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservationRecord } from './ObservationRecord.js';
+import type { InequalityIndicator } from './InequalityIndicator.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace DataSource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dataSourceId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isKanaeSibling'
     | 'lastSyncedAt'
-    | 'sourceId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceName'
-    | 'sourceTier'
     | 'sourceUrl'
+    | 'syncFrequency'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observations: ObservationRecord.ObjectSet;
+    readonly fedIndicators: InequalityIndicator.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataSourceId'
+     */
+    readonly dataSourceId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,9 +77,9 @@ export namespace DataSource {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsKanaeSibling'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isKanaeSibling: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,15 @@ export namespace DataSource {
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +107,15 @@ export namespace DataSource {
     /**
      *   property status: active
      *
-     *   display name: 'SourceTier'
-     */
-    readonly sourceTier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'SourceUrl'
      */
     readonly sourceUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncFrequency'
+     */
+    readonly syncFrequency: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface DataSource extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DataSource';
-  primaryKeyApiName: 'sourceId';
+  primaryKeyApiName: 'dataSourceId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DataSource.ObjectSet;
     props: DataSource.Props;
     linksType: DataSource.Links;
     strictProps: DataSource.StrictProps;
-    requiredProps: 'sourceId';
+    requiredProps: 'dataSourceId';
     apiName: 'DataSource';
-    description: 'A published data source (World Bank, UN Statistics Division, Our World in Data) from which inequality indicators are read.';
+    description: 'An upstream data source (World Bank, UN Statistics Division, Our World in Data, or kanae fiscal-flow datoms) that narashi reads for inequality observations.';
     displayName: 'Data Source';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,36 @@ export interface DataSource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<ObservationRecord, true>;
+      fedIndicators: $ObjectMetadata.Link<InequalityIndicator, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sourceId';
+    primaryKeyApiName: 'dataSourceId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataSourceId'
+       */
+      dataSourceId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +218,9 @@ export interface DataSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsKanaeSibling'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isKanaeSibling: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,15 @@ export interface DataSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +248,15 @@ export interface DataSource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceTier'
-       */
-      sourceTier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'SourceUrl'
        */
       sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncFrequency'
+       */
+      syncFrequency: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface DataSource extends $ObjectTypeDefinition {
     };
     rid: 'ri.DataSource';
     status: 'ACTIVE';
-    titleProperty: 'sourceId';
+    titleProperty: 'dataSourceId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const DataSource = {
   type: 'object',
   apiName: 'DataSource',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sourceId',
+  primaryKeyApiName: 'dataSourceId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DataSource',
