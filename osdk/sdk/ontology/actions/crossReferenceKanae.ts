@@ -11,29 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace crossReferenceKanae {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    crossRefHash: {
-      displayName: 'CrossRefHash';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +35,23 @@ export namespace crossReferenceKanae {
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    indicatorId: {
-      displayName: 'IndicatorId';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'boolean';
     };
-    isNormalized: {
-      displayName: 'IsNormalized';
+    observationDate: {
+      displayName: 'ObservationDate';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     observationId: {
       displayName: 'ObservationId';
@@ -77,22 +59,28 @@ export namespace crossReferenceKanae {
       nullable: false;
       type: 'string';
     };
-    observedAt: {
-      displayName: 'ObservedAt';
+    observedValue: {
+      displayName: 'ObservedValue';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
-    regionId: {
-      displayName: 'RegionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceId: {
-      displayName: 'SourceId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    sourcePublication: {
+      displayName: 'SourcePublication';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -110,36 +98,32 @@ export namespace crossReferenceKanae {
   };
 
   /**
-   * Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).
+   * Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.
    */
   export interface Params {
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly crossRefHash?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly indicatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isNormalized: ActionParam.PrimitiveType<'boolean'>;
+    readonly observationDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly observationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly observedValue: ActionParam.PrimitiveType<'double'>;
 
-    readonly regionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcePublication: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -149,7 +133,7 @@ export namespace crossReferenceKanae {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).
+     * Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: crossReferenceKanae.Params,
@@ -164,33 +148,31 @@ export namespace crossReferenceKanae {
 }
 
 /**
- * Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).
+ * Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [crossRefHash]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [gateId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [indicatorId]
- * @param {ActionParam.PrimitiveType<"boolean">} isNormalized
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} observationDate
  * @param {ActionParam.PrimitiveType<"string">} observationId
- * @param {ActionParam.PrimitiveType<"timestamp">} observedAt
- * @param {ActionParam.PrimitiveType<"string">} [regionId]
- * @param {ActionParam.PrimitiveType<"string">} [sourceId]
+ * @param {ActionParam.PrimitiveType<"double">} observedValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePublication
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface crossReferenceKanae extends ActionDefinition<crossReferenceKanae.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'crossReferenceKanae';
-    description: 'Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).';
+    description: 'Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.';
     displayName: 'Cross-Reference Kanae';
     modifiedEntities: {
       ObservationRecord: {

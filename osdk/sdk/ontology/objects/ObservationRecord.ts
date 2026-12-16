@@ -2,10 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { InequalityIndicator } from './InequalityIndicator.js';
-import type { DataSource } from './DataSource.js';
 import type { GeographicRegion } from './GeographicRegion.js';
-import type { MeshCell } from './MeshCell.js';
-import type { CharterGate } from './CharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,56 +18,39 @@ import type {
 
 export namespace ObservationRecord {
   export type PropertyKeys =
-    | 'cellId'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crossRefHash'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateId'
     | 'governanceStatus'
-    | 'indicatorId'
-    | 'isNormalized'
+    | 'isVerified'
+    | 'observationDate'
     | 'observationId'
-    | 'observedAt'
-    | 'regionId'
-    | 'sourceId'
+    | 'observedValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourcePublication'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cell: $SingleLinkAccessor<MeshCell>;
-    readonly gate: $SingleLinkAccessor<CharterGate>;
-    readonly indicator: $SingleLinkAccessor<InequalityIndicator>;
-    readonly region: $SingleLinkAccessor<GeographicRegion>;
-    readonly source: $SingleLinkAccessor<DataSource>;
+    readonly observations: InequalityIndicator.ObjectSet;
+    readonly observationsViaObservationInRegion: GeographicRegion.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceScore'
-     */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrossRefHash'
-     */
-    readonly crossRefHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,27 +66,21 @@ export namespace ObservationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorId'
+     *   display name: 'IsVerified'
      */
-    readonly indicatorId: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsNormalized'
+     *   display name: 'ObservationDate'
      */
-    readonly isNormalized: $PropType['boolean'] | undefined;
+    readonly observationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -116,21 +90,27 @@ export namespace ObservationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'ObservedValue'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly observedValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePublication'
+     */
+    readonly sourcePublication: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -173,7 +153,7 @@ export interface ObservationRecord extends $ObjectTypeDefinition {
     strictProps: ObservationRecord.StrictProps;
     requiredProps: 'observationId';
     apiName: 'ObservationRecord';
-    description: 'A single observation linking an inequality indicator to a geographic region and data source at a point in time.';
+    description: 'A single inequality observation registered by narashi, linking an indicator to a geographic region and mesh cell at a given point in time.';
     displayName: 'Observation Record';
     icon: {
       type: 'blueprint';
@@ -182,17 +162,14 @@ export interface ObservationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cell: $ObjectMetadata.Link<MeshCell, false>;
-      gate: $ObjectMetadata.Link<CharterGate, false>;
-      indicator: $ObjectMetadata.Link<InequalityIndicator, false>;
-      region: $ObjectMetadata.Link<GeographicRegion, false>;
-      source: $ObjectMetadata.Link<DataSource, false>;
+      observations: $ObjectMetadata.Link<InequalityIndicator, true>;
+      observationsViaObservationInRegion: $ObjectMetadata.Link<GeographicRegion, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'observationId';
@@ -201,27 +178,15 @@ export interface ObservationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceScore'
-       */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrossRefHash'
-       */
-      crossRefHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,27 +202,21 @@ export interface ObservationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorId'
+       *   display name: 'IsVerified'
        */
-      indicatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsNormalized'
+       *   display name: 'ObservationDate'
        */
-      isNormalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -267,21 +226,27 @@ export interface ObservationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'ObservedValue'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observedValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionId'
+       *   display name: 'OntologyVerificationState'
        */
-      regionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePublication'
+       */
+      sourcePublication: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

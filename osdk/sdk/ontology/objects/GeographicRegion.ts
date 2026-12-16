@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ObservationRecord } from './ObservationRecord.js';
+import type { MeshCell } from './MeshCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,36 @@ import type {
 
 export namespace GeographicRegion {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'isoCode'
-    | 'jurisdictionLevel'
-    | 'populationEstimate'
+    | 'meshCellCount'
+    | 'meshCellId'
+    | 'observationId'
+    | 'ontologyVerificationState'
     | 'regionId'
     | 'regionName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observations: ObservationRecord.ObjectSet;
+    readonly coveringCell: $SingleLinkAccessor<MeshCell>;
+    readonly region: $SingleLinkAccessor<ObservationRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,21 +75,39 @@ export namespace GeographicRegion {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsoCode'
      */
     readonly isoCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionLevel'
+     *   display name: 'MeshCellCount'
      */
-    readonly jurisdictionLevel: $PropType['string'] | undefined;
+    readonly meshCellCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationEstimate'
+     *   display name: 'MeshCellId'
      */
-    readonly populationEstimate: $PropType['integer'] | undefined;
+    readonly meshCellId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObservationId'
+     */
+    readonly observationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +120,18 @@ export namespace GeographicRegion {
      *   display name: 'RegionName'
      */
     readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +174,7 @@ export interface GeographicRegion extends $ObjectTypeDefinition {
     strictProps: GeographicRegion.StrictProps;
     requiredProps: 'regionId';
     apiName: 'GeographicRegion';
-    description: 'A geographic or jurisdictional region for which inequality indicators are observed.';
+    description: 'A geographic or jurisdictional region used to scope inequality observations, aligned with mesh cell placement.';
     displayName: 'Geographic Region';
     icon: {
       type: 'blueprint';
@@ -139,18 +183,25 @@ export interface GeographicRegion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<ObservationRecord, true>;
+      coveringCell: $ObjectMetadata.Link<MeshCell, false>;
+      region: $ObjectMetadata.Link<ObservationRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'regionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,21 +229,39 @@ export interface GeographicRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsoCode'
        */
       isoCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionLevel'
+       *   display name: 'MeshCellCount'
        */
-      jurisdictionLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      meshCellCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationEstimate'
+       *   display name: 'MeshCellId'
        */
-      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      meshCellId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObservationId'
+       */
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +274,18 @@ export interface GeographicRegion extends $ObjectTypeDefinition {
        *   display name: 'RegionName'
        */
       regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

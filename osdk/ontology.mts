@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-narashi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,69 +128,26 @@ export const objInequalityIndicator = defineObject({
   apiName: "InequalityIndicator",
   displayName: "Inequality Indicator",
   pluralDisplayName: "Inequality Indicators",
-  description: "A normalized inequality metric (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) registered as a content-addressed Datom.",
+  description: "A canonical inequality metric definition (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) normalized to one concept set across",
   primaryKeyPropertyApiName: "indicatorId",
   titlePropertyApiName: "indicatorId",
   implementsInterfaces: interfaceMapping,
   properties: {
     indicatorId: str(),
     indicatorName: str(),
-    indicatorCategory: str(),
-    value: dbl(),
-    unit: str(),
-    observationTimestamp: ts(),
-    isProvisional: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDataSource = defineObject({
-  apiName: "DataSource",
-  displayName: "Data Source",
-  pluralDisplayName: "Data Sources",
-  description: "A published data source (World Bank, UN Statistics Division, Our World in Data) from which inequality indicators are read.",
-  primaryKeyPropertyApiName: "sourceId",
-  titlePropertyApiName: "sourceId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    sourceId: str(),
-    sourceName: str(),
-    sourceUrl: str(),
-    sourceTier: str(),
-    lastSyncedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGeographicRegion = defineObject({
-  apiName: "GeographicRegion",
-  displayName: "Geographic Region",
-  pluralDisplayName: "Geographic Regions",
-  description: "A geographic or jurisdictional region for which inequality indicators are observed.",
-  primaryKeyPropertyApiName: "regionId",
-  titlePropertyApiName: "regionId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    regionId: str(),
-    regionName: str(),
-    isoCode: str(),
-    populationEstimate: int(),
-    jurisdictionLevel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceRegistry: str(),
+    normalizationDigest: str(),
+    isContentAddressed: bool(),
+    lastNormalizedAt: ts(),
+    observationId: str(),
+    dataSourceId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,25 +157,52 @@ export const objObservationRecord = defineObject({
   apiName: "ObservationRecord",
   displayName: "Observation Record",
   pluralDisplayName: "Observation Records",
-  description: "A single observation linking an inequality indicator to a geographic region and data source at a point in time.",
+  description: "A single inequality observation registered by narashi, linking an indicator to a geographic region and mesh cell at a given point in time.",
   primaryKeyPropertyApiName: "observationId",
   titlePropertyApiName: "observationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     observationId: str(),
-    observedAt: ts(),
-    confidenceScore: dbl(),
-    isNormalized: bool(),
-    crossRefHash: str(),
-    indicatorId: str(),
-    sourceId: str(),
+    observedValue: dbl(),
+    observationDate: ts(),
+    sourcePublication: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGeographicRegion = defineObject({
+  apiName: "GeographicRegion",
+  displayName: "Geographic Region",
+  pluralDisplayName: "Geographic Regions",
+  description: "A geographic or jurisdictional region used to scope inequality observations, aligned with mesh cell placement.",
+  primaryKeyPropertyApiName: "regionId",
+  titlePropertyApiName: "regionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
     regionId: str(),
-    cellId: str(),
-    gateId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    regionName: str(),
+    isoCode: str(),
+    meshCellCount: int(),
+    isActive: bool(),
+    registeredAt: ts(),
+    observationId: str(),
+    meshCellId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,21 +212,52 @@ export const objMeshCell = defineObject({
   apiName: "MeshCell",
   displayName: "Mesh Cell",
   pluralDisplayName: "Mesh Cells",
-  description: "A Kotoba mesh cell that processes inequality observation data within the KSE (Knowledge State Engine) topology.",
-  primaryKeyPropertyApiName: "cellId",
-  titlePropertyApiName: "cellId",
+  description: "A Kotoba Mesh deployment cell that hosts observation processing for a geographic sub-region, deployed via the deployMeshCell action.",
+  primaryKeyPropertyApiName: "meshCellId",
+  titlePropertyApiName: "meshCellId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cellId: str(),
+    meshCellId: str(),
     cellName: str(),
-    cellScale: int(),
-    placementZone: str(),
-    requiredCapabilities: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deploymentStatus: str(),
+    scale: int(),
+    isDeployed: bool(),
+    deployedAt: ts(),
+    charterGateId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDataSource = defineObject({
+  apiName: "DataSource",
+  displayName: "Data Source",
+  pluralDisplayName: "Data Sources",
+  description: "An upstream data source (World Bank, UN Statistics Division, Our World in Data, or kanae fiscal-flow datoms) that narashi reads for inequality observations.",
+  primaryKeyPropertyApiName: "dataSourceId",
+  titlePropertyApiName: "dataSourceId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    dataSourceId: str(),
+    sourceName: str(),
+    sourceUrl: str(),
+    syncFrequency: str(),
+    isKanaeSibling: bool(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,29 +267,33 @@ export const objCharterGate = defineObject({
   apiName: "CharterGate",
   displayName: "Charter Gate",
   pluralDisplayName: "Charter Gates",
-  description: "A governance gate derived from the actor charter that validates observations before they are registered as Datoms.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
+  description: "A governance gate that must be satisfied before observations or mesh deployments are admitted into the narashi ontology, enforcing ADR-2607101800 and Tier-B actor constraints.",
+  primaryKeyPropertyApiName: "charterGateId",
+  titlePropertyApiName: "charterGateId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
+    charterGateId: str(),
     gateName: str(),
-    gateDescription: str(),
-    isBlocking: bool(),
     adrReference: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRequired: bool(),
+    isActive: bool(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkIndicatorObservation = defineLink({
-  apiName: "indicatorObservation",
+export const linkObservationOfIndicator = defineLink({
+  apiName: "observationOfIndicator",
   one: {
-    object: objInequalityIndicator,
+    object: objObservationRecord,
     metadata: {
       apiName: "observations",
       displayName: "observations",
@@ -239,7 +302,7 @@ export const linkIndicatorObservation = defineLink({
     },
   },
   toMany: {
-    object: objObservationRecord,
+    object: objInequalityIndicator,
     metadata: {
       apiName: "indicator",
       displayName: "indicator",
@@ -247,45 +310,22 @@ export const linkIndicatorObservation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "indicatorId",
+  manyForeignKeyProperty: "observationId",
 });
 
-export const linkSourceProvidesObservation = defineLink({
-  apiName: "sourceProvidesObservation",
+export const linkObservationInRegion = defineLink({
+  apiName: "observationInRegion",
   one: {
-    object: objDataSource,
+    object: objObservationRecord,
     metadata: {
-      apiName: "observations",
-      displayName: "observations",
-      pluralDisplayName: "observations",
+      apiName: "observationsViaObservationInRegion",
+      displayName: "observationsViaObservationInRegion",
+      pluralDisplayName: "observationsViaObservationInRegion",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objObservationRecord,
-    metadata: {
-      apiName: "source",
-      displayName: "source",
-      pluralDisplayName: "source",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "sourceId",
-});
-
-export const linkRegionObservation = defineLink({
-  apiName: "regionObservation",
-  one: {
     object: objGeographicRegion,
-    metadata: {
-      apiName: "observations",
-      displayName: "observations",
-      pluralDisplayName: "observations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objObservationRecord,
     metadata: {
       apiName: "region",
       displayName: "region",
@@ -293,85 +333,135 @@ export const linkRegionObservation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "regionId",
+  manyForeignKeyProperty: "observationId",
 });
 
-export const linkCellProcessesObservation = defineLink({
-  apiName: "cellProcessesObservation",
+export const linkMeshCellCoversRegion = defineLink({
+  apiName: "meshCellCoversRegion",
   one: {
     object: objMeshCell,
     metadata: {
-      apiName: "processedObservations",
-      displayName: "processedObservations",
-      pluralDisplayName: "processedObservations",
+      apiName: "coveredRegions",
+      displayName: "coveredRegions",
+      pluralDisplayName: "coveredRegions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objObservationRecord,
+    object: objGeographicRegion,
     metadata: {
-      apiName: "cell",
-      displayName: "cell",
-      pluralDisplayName: "cell",
+      apiName: "coveringCell",
+      displayName: "coveringCell",
+      pluralDisplayName: "coveringCell",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cellId",
+  manyForeignKeyProperty: "meshCellId",
 });
 
-export const linkGateGuardsObservation = defineLink({
-  apiName: "gateGuardsObservation",
+export const linkDataSourceFeedsIndicator = defineLink({
+  apiName: "dataSourceFeedsIndicator",
+  one: {
+    object: objDataSource,
+    metadata: {
+      apiName: "fedIndicators",
+      displayName: "fedIndicators",
+      pluralDisplayName: "fedIndicators",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInequalityIndicator,
+    metadata: {
+      apiName: "source",
+      displayName: "source",
+      pluralDisplayName: "source",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "dataSourceId",
+});
+
+export const linkCharterGateGatesMeshCell = defineLink({
+  apiName: "charterGateGatesMeshCell",
   one: {
     object: objCharterGate,
     metadata: {
-      apiName: "guardedObservations",
-      displayName: "guardedObservations",
-      pluralDisplayName: "guardedObservations",
+      apiName: "gatedMeshCells",
+      displayName: "gatedMeshCells",
+      pluralDisplayName: "gatedMeshCells",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objObservationRecord,
+    object: objMeshCell,
     metadata: {
-      apiName: "gate",
-      displayName: "gate",
-      pluralDisplayName: "gate",
+      apiName: "gatingCharter",
+      displayName: "gatingCharter",
+      pluralDisplayName: "gatingCharter",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "charterGateId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "narashiInequalityObservationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "narashiInequalityObservationGovernedRecords",
+      displayName: "narashiInequalityObservationGovernedRecords",
+      pluralDisplayName: "narashiInequalityObservationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInequalityIndicator,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "narashiInequalityObservationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "narashiInequalityObservationDomainItems",
+      displayName: "narashiInequalityObservationDomainItems",
+      pluralDisplayName: "narashiInequalityObservationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objInequalityIndicator,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterInequalityIndicator = defineCreateObjectAction({
   objectType: objInequalityIndicator,
   apiName: "register-inequality-indicator",
   displayName: "Register Inequality Indicator",
-  description: "Registers a new inequality indicator as a content-addressed Datom with normalized concept set.",
+  description: "Registers a new canonical inequality indicator definition as a content-addressed Kotoba Datom, normalizing across source registries.",
   status: "active",
   parameterConfiguration: {
     indicatorId: reqStr(),
     indicatorName: reqStr(),
-    indicatorCategory: reqStr(),
-    value: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSyncDataSource = defineCreateObjectAction({
-  objectType: objDataSource,
-  apiName: "sync-data-source",
-  displayName: "Sync Data Source",
-  description: "Triggers a read-only ingestion cycle from the specified published data source.",
-  status: "active",
-  parameterConfiguration: {
-    sourceId: reqStr(),
-    sourceName: reqStr(),
-    sourceUrl: reqStr(),
-    sourceTier: reqStr(),
+    sourceRegistry: reqStr(),
+    normalizationDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,13 +474,13 @@ export const actionValidateObservation = defineCreateObjectAction({
   objectType: objObservationRecord,
   apiName: "validate-observation",
   displayName: "Validate Observation",
-  description: "Runs charter gate validation on a pending observation before Datom registration.",
+  description: "Runs cross-reference validation on an observation record, computing the validation digest and setting the isVerified flag.",
   status: "active",
   parameterConfiguration: {
     observationId: reqStr(),
-    observedAt: reqTs(),
-    confidenceScore: reqDbl(),
-    isNormalized: reqBool(),
+    observedValue: reqDbl(),
+    observationDate: reqTs(),
+    sourcePublication: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,13 +493,13 @@ export const actionDeployMeshCell = defineCreateObjectAction({
   objectType: objMeshCell,
   apiName: "deploy-mesh-cell",
   displayName: "Deploy Mesh Cell",
-  description: "Deploys or activates a Kotoba mesh cell within the KSE topology.",
+  description: "Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.",
   status: "active",
   parameterConfiguration: {
-    cellId: reqStr(),
+    meshCellId: reqStr(),
     cellName: reqStr(),
-    cellScale: reqInt(),
-    placementZone: reqStr(),
+    deploymentStatus: reqStr(),
+    scale: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,17 +508,17 @@ export const actionDeployMeshCell = defineCreateObjectAction({
   },
 });
 
-export const actionCrossReferenceKanae = defineCreateObjectAction({
-  objectType: objObservationRecord,
-  apiName: "cross-reference-kanae",
-  displayName: "Cross-Reference Kanae",
-  description: "Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).",
+export const actionSyncDataSource = defineCreateObjectAction({
+  objectType: objDataSource,
+  apiName: "sync-data-source",
+  displayName: "Sync Data Source",
+  description: "Triggers a synchronization pass against the upstream data source, updating lastSyncedAt and ingesting new observations.",
   status: "active",
   parameterConfiguration: {
-    observationId: reqStr(),
-    observedAt: reqTs(),
-    confidenceScore: reqDbl(),
-    isNormalized: reqBool(),
+    dataSourceId: reqStr(),
+    sourceName: reqStr(),
+    sourceUrl: reqStr(),
+    syncFrequency: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -441,13 +531,32 @@ export const actionDeactivateCharterGate = defineCreateObjectAction({
   objectType: objCharterGate,
   apiName: "deactivate-charter-gate",
   displayName: "Deactivate Charter Gate",
-  description: "Deactivates a charter gate pending ADR review or charter amendment.",
+  description: "Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.",
   status: "active",
   parameterConfiguration: {
-    gateId: reqStr(),
+    charterGateId: reqStr(),
     gateName: reqStr(),
-    gateDescription: reqStr(),
-    isBlocking: reqBool(),
+    adrReference: reqStr(),
+    isRequired: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCrossReferenceKanae = defineCreateObjectAction({
+  objectType: objObservationRecord,
+  apiName: "cross-reference-kanae",
+  displayName: "Cross-Reference Kanae",
+  description: "Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.",
+  status: "active",
+  parameterConfiguration: {
+    observationId: reqStr(),
+    observedValue: reqDbl(),
+    observationDate: reqTs(),
+    sourcePublication: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

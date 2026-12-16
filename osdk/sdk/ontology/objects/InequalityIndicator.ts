@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ObservationRecord } from './ObservationRecord.js';
+import type { DataSource } from './DataSource.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +20,50 @@ import type {
 
 export namespace InequalityIndicator {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dataSourceId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'indicatorCategory'
     | 'indicatorId'
     | 'indicatorName'
-    | 'isProvisional'
-    | 'observationTimestamp'
-    | 'unit'
+    | 'isContentAddressed'
+    | 'lastNormalizedAt'
+    | 'normalizationDigest'
+    | 'observationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRegistry'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'value';
+    | 'validationDigest';
 
   export interface Links {
-    readonly observations: ObservationRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly indicator: $SingleLinkAccessor<ObservationRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly source: $SingleLinkAccessor<DataSource>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataSourceId'
+     */
+    readonly dataSourceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +85,6 @@ export namespace InequalityIndicator {
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorCategory'
-     */
-    readonly indicatorCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IndicatorId'
      */
     readonly indicatorId: $PropType['string'];
@@ -81,21 +97,45 @@ export namespace InequalityIndicator {
     /**
      *   property status: active
      *
-     *   display name: 'IsProvisional'
+     *   display name: 'IsContentAddressed'
      */
-    readonly isProvisional: $PropType['boolean'] | undefined;
+    readonly isContentAddressed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationTimestamp'
+     *   display name: 'LastNormalizedAt'
      */
-    readonly observationTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastNormalizedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Unit'
+     *   display name: 'NormalizationDigest'
      */
-    readonly unit: $PropType['string'] | undefined;
+    readonly normalizationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObservationId'
+     */
+    readonly observationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRegistry'
+     */
+    readonly sourceRegistry: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +148,6 @@ export namespace InequalityIndicator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Value'
-     */
-    readonly value: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +178,7 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
     strictProps: InequalityIndicator.StrictProps;
     requiredProps: 'indicatorId';
     apiName: 'InequalityIndicator';
-    description: 'A normalized inequality metric (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) registered as a content-addressed Datom.';
+    description: 'A canonical inequality metric definition (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) normalized to one concept set across';
     displayName: 'Inequality Indicator';
     icon: {
       type: 'blueprint';
@@ -153,13 +187,16 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<ObservationRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      indicator: $ObjectMetadata.Link<ObservationRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      source: $ObjectMetadata.Link<DataSource, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'indicatorId';
@@ -168,9 +205,21 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataSourceId'
+       */
+      dataSourceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +241,6 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorCategory'
-       */
-      indicatorCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IndicatorId'
        */
       indicatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -210,21 +253,45 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProvisional'
+       *   display name: 'IsContentAddressed'
        */
-      isProvisional: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isContentAddressed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationTimestamp'
+       *   display name: 'LastNormalizedAt'
        */
-      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastNormalizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Unit'
+       *   display name: 'NormalizationDigest'
        */
-      unit: $PropertyDef<'string', 'nullable', 'single'>;
+      normalizationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObservationId'
+       */
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRegistry'
+       */
+      sourceRegistry: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +304,6 @@ export interface InequalityIndicator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Value'
-       */
-      value: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.InequalityIndicator';
     status: 'ACTIVE';

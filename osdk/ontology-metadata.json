@@ -2,7 +2,7 @@
   "actionTypes": {
     "cross-reference-kanae": {
       "apiName": "cross-reference-kanae",
-      "description": "Juxtaposes an observation with kanae fiscal-flow datoms for contextual alignment (read-only, never explanatory).",
+      "description": "Juxtaposes an inequality observation against kanae fiscal-flow datoms read-only, without establishing causal explanation.",
       "displayName": "Cross-Reference Kanae",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "confidenceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -36,15 +27,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "crossRefHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CrossRefHash",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -82,15 +64,6 @@
               }
             }
           }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -127,21 +100,21 @@
             }
           }
         },
-        "indicatorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IndicatorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isNormalized": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNormalized",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservationDate",
           "required": true,
           "typeClasses": []
         },
@@ -154,31 +127,40 @@
           "required": true,
           "typeClasses": []
         },
-        "observedAt": {
+        "observedValue": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "ObservedValue",
           "required": true,
           "typeClasses": []
         },
-        "regionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "sourcePublication": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePublication",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -205,7 +187,7 @@
     },
     "deactivate-charter-gate": {
       "apiName": "deactivate-charter-gate",
-      "description": "Deactivates a charter gate pending ADR review or charter amendment.",
+      "description": "Deactivates a charter gate, blocking new mesh cell deployments and observation admissions that depend on it.",
       "displayName": "Deactivate Charter Gate",
       "operations": [
         {
@@ -214,13 +196,40 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "adrReference": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "AdrReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "charterGateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CharterGateId",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,24 +276,6 @@
               }
             }
           }
-        },
-        "gateDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateDescription",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
         },
         "gateName": {
           "dataType": {
@@ -330,13 +321,40 @@
             }
           }
         },
-        "isBlocking": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBlocking",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "isRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRequired",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -363,7 +381,7 @@
     },
     "deploy-mesh-cell": {
       "apiName": "deploy-mesh-cell",
-      "description": "Deploys or activates a Kotoba mesh cell within the KSE topology.",
+      "description": "Deploys a Kotoba Mesh cell for a geographic sub-region, requiring charter gate satisfaction and edge-tier placement.",
       "displayName": "Deploy Mesh Cell",
       "operations": [
         {
@@ -372,13 +390,13 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "cellName": {
@@ -390,13 +408,13 @@
           "required": true,
           "typeClasses": []
         },
-        "cellScale": {
+        "charterGateId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CellScale",
-          "required": true,
+          "displayName": "CharterGateId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -405,6 +423,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "deploymentStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentStatus",
           "required": true,
           "typeClasses": []
         },
@@ -479,31 +515,49 @@
             }
           }
         },
-        "isActive": {
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsDeployed",
           "required": false,
           "typeClasses": []
         },
-        "placementZone": {
+        "meshCellId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlacementZone",
+          "displayName": "MeshCellId",
           "required": true,
           "typeClasses": []
         },
-        "requiredCapabilities": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequiredCapabilities",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scale": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Scale",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +584,7 @@
     },
     "register-inequality-indicator": {
       "apiName": "register-inequality-indicator",
-      "description": "Registers a new inequality indicator as a content-addressed Datom with normalized concept set.",
+      "description": "Registers a new canonical inequality indicator definition as a content-addressed Kotoba Datom, normalizing across source registries.",
       "displayName": "Register Inequality Indicator",
       "operations": [
         {
@@ -539,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -546,6 +609,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dataSourceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DataSourceId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -618,15 +690,6 @@
               }
             }
           }
-        },
-        "indicatorCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IndicatorCategory",
-          "required": true,
-          "typeClasses": []
         },
         "indicatorId": {
           "dataType": {
@@ -646,31 +709,67 @@
           "required": true,
           "typeClasses": []
         },
-        "isProvisional": {
+        "isContentAddressed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsProvisional",
+          "displayName": "IsContentAddressed",
           "required": false,
           "typeClasses": []
         },
-        "observationTimestamp": {
+        "lastNormalizedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservationTimestamp",
+          "displayName": "LastNormalizedAt",
           "required": false,
           "typeClasses": []
         },
-        "unit": {
+        "normalizationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Unit",
+          "displayName": "NormalizationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceRegistry": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceRegistry",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -690,15 +789,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "value": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Value",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-inequality-indicator",
@@ -706,7 +796,7 @@
     },
     "sync-data-source": {
       "apiName": "sync-data-source",
-      "description": "Triggers a read-only ingestion cycle from the specified published data source.",
+      "description": "Triggers a synchronization pass against the upstream data source, updating lastSyncedAt and ingesting new observations.",
       "displayName": "Sync Data Source",
       "operations": [
         {
@@ -715,12 +805,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dataSourceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DataSourceId",
           "required": true,
           "typeClasses": []
         },
@@ -795,12 +903,12 @@
             }
           }
         },
-        "isActive": {
+        "isKanaeSibling": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsKanaeSibling",
           "required": false,
           "typeClasses": []
         },
@@ -813,13 +921,22 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceName": {
@@ -831,21 +948,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceTier",
-          "required": true,
-          "typeClasses": []
-        },
         "sourceUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "SourceUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncFrequency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SyncFrequency",
           "required": true,
           "typeClasses": []
         },
@@ -873,7 +990,7 @@
     },
     "validate-observation": {
       "apiName": "validate-observation",
-      "description": "Runs charter gate validation on a pending observation before Datom registration.",
+      "description": "Runs cross-reference validation on an observation record, computing the validation digest and setting the isVerified flag.",
       "displayName": "Validate Observation",
       "operations": [
         {
@@ -882,22 +999,13 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "confidenceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -907,15 +1015,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "crossRefHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CrossRefHash",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -954,15 +1053,6 @@
             }
           }
         },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -998,21 +1088,21 @@
             }
           }
         },
-        "indicatorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IndicatorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isNormalized": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNormalized",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservationDate",
           "required": true,
           "typeClasses": []
         },
@@ -1025,31 +1115,40 @@
           "required": true,
           "typeClasses": []
         },
-        "observedAt": {
+        "observedValue": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "ObservedValue",
           "required": true,
           "typeClasses": []
         },
-        "regionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "sourcePublication": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePublication",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1077,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-narashi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1196,11 +1287,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "guardedObservations",
+          "apiName": "gatedMeshCells",
           "cardinality": "MANY",
-          "displayName": "guardedObservations",
-          "linkTypeRid": "ri.CharterGate.gate-guards-observation.ObservationRecord",
-          "objectTypeApiName": "ObservationRecord",
+          "displayName": "gatedMeshCells",
+          "linkTypeRid": "ri.CharterGate.charter-gate-gates-mesh-cell.MeshCell",
+          "objectTypeApiName": "MeshCell",
           "status": "ACTIVE"
         }
       ],
@@ -1208,7 +1299,7 @@
         "aliases": [],
         "apiName": "CharterGate",
         "datasources": [],
-        "description": "A governance gate derived from the actor charter that validates observations before they are registered as Datoms.",
+        "description": "A governance gate that must be satisfied before observations or mesh deployments are admitted into the narashi ontology, enforcing ADR-2607101800 and Tier-B actor constraints.",
         "displayName": "Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1216,14 +1307,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "charterGateId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.CharterGate.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "adrReference": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AdrReference",
             "rid": "ri.CharterGate.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterGateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CharterGateId",
+            "rid": "ri.CharterGate.charterGateId",
             "status": {
               "type": "active"
             },
@@ -1266,30 +1393,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateDescription": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateDescription",
-            "rid": "ri.CharterGate.gateDescription",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.CharterGate.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "gateName": {
             "dataType": {
               "type": "string"
@@ -1314,12 +1417,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.CharterGate.isBlocking",
+            "displayName": "IsActive",
+            "rid": "ri.CharterGate.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRequired",
+            "rid": "ri.CharterGate.isRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1353,14 +1492,14 @@
         },
         "rid": "ri.CharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateId"
+        "titleProperty": "charterGateId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DataSource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1369,11 +1508,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
+          "apiName": "fedIndicators",
           "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.DataSource.source-provides-observation.ObservationRecord",
-          "objectTypeApiName": "ObservationRecord",
+          "displayName": "fedIndicators",
+          "linkTypeRid": "ri.DataSource.data-source-feeds-indicator.InequalityIndicator",
+          "objectTypeApiName": "InequalityIndicator",
           "status": "ACTIVE"
         }
       ],
@@ -1381,7 +1520,7 @@
         "aliases": [],
         "apiName": "DataSource",
         "datasources": [],
-        "description": "A published data source (World Bank, UN Statistics Division, Our World in Data) from which inequality indicators are read.",
+        "description": "An upstream data source (World Bank, UN Statistics Division, Our World in Data, or kanae fiscal-flow datoms) that narashi reads for inequality observations.",
         "displayName": "Data Source",
         "icon": {
           "color": "#2D72D2",
@@ -1389,14 +1528,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sourceId",
+        "primaryKey": "dataSourceId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DataSource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DataSource.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataSourceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DataSourceId",
+            "rid": "ri.DataSource.dataSourceId",
             "status": {
               "type": "active"
             },
@@ -1439,12 +1602,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isKanaeSibling": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.DataSource.isActive",
+            "displayName": "IsKanaeSibling",
+            "rid": "ri.DataSource.isKanaeSibling",
             "status": {
               "type": "active"
             },
@@ -1463,12 +1626,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceId",
-            "rid": "ri.DataSource.sourceId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DataSource.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DataSource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1487,24 +1662,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceTier",
-            "rid": "ri.DataSource.sourceTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "sourceUrl": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SourceUrl",
             "rid": "ri.DataSource.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncFrequency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SyncFrequency",
+            "rid": "ri.DataSource.syncFrequency",
             "status": {
               "type": "active"
             },
@@ -1538,14 +1713,14 @@
         },
         "rid": "ri.DataSource",
         "status": "ACTIVE",
-        "titleProperty": "sourceId"
+        "titleProperty": "dataSourceId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GeographicRegion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1554,11 +1729,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
-          "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.GeographicRegion.region-observation.ObservationRecord",
+          "apiName": "region",
+          "cardinality": "ONE",
+          "displayName": "region",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.ObservationRecord.observation-in-region.GeographicRegion",
           "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringCell",
+          "cardinality": "ONE",
+          "displayName": "coveringCell",
+          "foreignKeyPropertyApiName": "meshCellId",
+          "linkTypeRid": "ri.MeshCell.mesh-cell-covers-region.GeographicRegion",
+          "objectTypeApiName": "MeshCell",
           "status": "ACTIVE"
         }
       ],
@@ -1566,7 +1751,7 @@
         "aliases": [],
         "apiName": "GeographicRegion",
         "datasources": [],
-        "description": "A geographic or jurisdictional region for which inequality indicators are observed.",
+        "description": "A geographic or jurisdictional region used to scope inequality observations, aligned with mesh cell placement.",
         "displayName": "Geographic Region",
         "icon": {
           "color": "#2D72D2",
@@ -1576,6 +1761,18 @@
         "pluralDisplayName": "",
         "primaryKey": "regionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeographicRegion.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1624,6 +1821,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.GeographicRegion.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isoCode": {
             "dataType": {
               "type": "string"
@@ -1636,24 +1845,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionLevel": {
+          "meshCellCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "JurisdictionLevel",
-            "rid": "ri.GeographicRegion.jurisdictionLevel",
+            "displayName": "MeshCellCount",
+            "rid": "ri.GeographicRegion.meshCellCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "populationEstimate": {
+          "meshCellId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PopulationEstimate",
-            "rid": "ri.GeographicRegion.populationEstimate",
+            "displayName": "MeshCellId",
+            "rid": "ri.GeographicRegion.meshCellId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.GeographicRegion.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeographicRegion.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1678,6 +1911,30 @@
             },
             "displayName": "RegionName",
             "rid": "ri.GeographicRegion.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.GeographicRegion.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeographicRegion.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1718,7 +1975,7 @@
     "InequalityIndicator": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1727,11 +1984,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
-          "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.InequalityIndicator.indicator-observation.ObservationRecord",
+          "apiName": "indicator",
+          "cardinality": "ONE",
+          "displayName": "indicator",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.ObservationRecord.observation-of-indicator.InequalityIndicator",
           "objectTypeApiName": "ObservationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "source",
+          "cardinality": "ONE",
+          "displayName": "source",
+          "foreignKeyPropertyApiName": "dataSourceId",
+          "linkTypeRid": "ri.DataSource.data-source-feeds-indicator.InequalityIndicator",
+          "objectTypeApiName": "DataSource",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.narashi-inequality-observation-to-repository-anchor.InequalityIndicator",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.narashi-inequality-observation-to-canonical-parent.InequalityIndicator",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1739,7 +2024,7 @@
         "aliases": [],
         "apiName": "InequalityIndicator",
         "datasources": [],
-        "description": "A normalized inequality metric (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) registered as a content-addressed Datom.",
+        "description": "A canonical inequality metric definition (Gini coefficient, poverty headcount ratio, income share by decile, SDG 10 shared-prosperity-premium) normalized to one concept set across",
         "displayName": "Inequality Indicator",
         "icon": {
           "color": "#2D72D2",
@@ -1749,12 +2034,36 @@
         "pluralDisplayName": "",
         "primaryKey": "indicatorId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InequalityIndicator.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.InequalityIndicator.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataSourceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DataSourceId",
+            "rid": "ri.InequalityIndicator.dataSourceId",
             "status": {
               "type": "active"
             },
@@ -1797,18 +2106,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "indicatorCategory": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IndicatorCategory",
-            "rid": "ri.InequalityIndicator.indicatorCategory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "indicatorId": {
             "dataType": {
               "type": "string"
@@ -1833,36 +2130,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProvisional": {
+          "isContentAddressed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsProvisional",
-            "rid": "ri.InequalityIndicator.isProvisional",
+            "displayName": "IsContentAddressed",
+            "rid": "ri.InequalityIndicator.isContentAddressed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationTimestamp": {
+          "lastNormalizedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservationTimestamp",
-            "rid": "ri.InequalityIndicator.observationTimestamp",
+            "displayName": "LastNormalizedAt",
+            "rid": "ri.InequalityIndicator.lastNormalizedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unit": {
+          "normalizationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Unit",
-            "rid": "ri.InequalityIndicator.unit",
+            "displayName": "NormalizationDigest",
+            "rid": "ri.InequalityIndicator.normalizationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.InequalityIndicator.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InequalityIndicator.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InequalityIndicator.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceRegistry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceRegistry",
+            "rid": "ri.InequalityIndicator.sourceRegistry",
             "status": {
               "type": "active"
             },
@@ -1892,18 +2237,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "value": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Value",
-            "rid": "ri.InequalityIndicator.value",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.InequalityIndicator",
@@ -1915,7 +2248,7 @@
     "MeshCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1924,11 +2257,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "processedObservations",
+          "apiName": "coveredRegions",
           "cardinality": "MANY",
-          "displayName": "processedObservations",
-          "linkTypeRid": "ri.MeshCell.cell-processes-observation.ObservationRecord",
-          "objectTypeApiName": "ObservationRecord",
+          "displayName": "coveredRegions",
+          "linkTypeRid": "ri.MeshCell.mesh-cell-covers-region.GeographicRegion",
+          "objectTypeApiName": "GeographicRegion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gatingCharter",
+          "cardinality": "ONE",
+          "displayName": "gatingCharter",
+          "foreignKeyPropertyApiName": "charterGateId",
+          "linkTypeRid": "ri.CharterGate.charter-gate-gates-mesh-cell.MeshCell",
+          "objectTypeApiName": "CharterGate",
           "status": "ACTIVE"
         }
       ],
@@ -1936,7 +2278,7 @@
         "aliases": [],
         "apiName": "MeshCell",
         "datasources": [],
-        "description": "A Kotoba mesh cell that processes inequality observation data within the KSE (Knowledge State Engine) topology.",
+        "description": "A Kotoba Mesh deployment cell that hosts observation processing for a geographic sub-region, deployed via the deployMeshCell action.",
         "displayName": "Mesh Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1944,14 +2286,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cellId",
+        "primaryKey": "meshCellId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.MeshCell.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1970,12 +2312,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellScale": {
+          "charterGateId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CellScale",
-            "rid": "ri.MeshCell.cellScale",
+            "displayName": "CharterGateId",
+            "rid": "ri.MeshCell.charterGateId",
             "status": {
               "type": "active"
             },
@@ -1988,6 +2330,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MeshCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.MeshCell.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentStatus",
+            "rid": "ri.MeshCell.deploymentStatus",
             "status": {
               "type": "active"
             },
@@ -2030,36 +2396,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MeshCell.isActive",
+            "displayName": "IsDeployed",
+            "rid": "ri.MeshCell.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placementZone": {
+          "meshCellId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlacementZone",
-            "rid": "ri.MeshCell.placementZone",
+            "displayName": "MeshCellId",
+            "rid": "ri.MeshCell.meshCellId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredCapabilities": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequiredCapabilities",
-            "rid": "ri.MeshCell.requiredCapabilities",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshCell.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scale": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Scale",
+            "rid": "ri.MeshCell.scale",
             "status": {
               "type": "active"
             },
@@ -2093,14 +2483,14 @@
         },
         "rid": "ri.MeshCell",
         "status": "ACTIVE",
-        "titleProperty": "cellId"
+        "titleProperty": "meshCellId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ObservationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2109,48 +2499,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "indicator",
-          "cardinality": "ONE",
-          "displayName": "indicator",
-          "foreignKeyPropertyApiName": "indicatorId",
-          "linkTypeRid": "ri.InequalityIndicator.indicator-observation.ObservationRecord",
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.ObservationRecord.observation-of-indicator.InequalityIndicator",
           "objectTypeApiName": "InequalityIndicator",
           "status": "ACTIVE"
         },
         {
-          "apiName": "source",
-          "cardinality": "ONE",
-          "displayName": "source",
-          "foreignKeyPropertyApiName": "sourceId",
-          "linkTypeRid": "ri.DataSource.source-provides-observation.ObservationRecord",
-          "objectTypeApiName": "DataSource",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "region",
-          "cardinality": "ONE",
-          "displayName": "region",
-          "foreignKeyPropertyApiName": "regionId",
-          "linkTypeRid": "ri.GeographicRegion.region-observation.ObservationRecord",
+          "apiName": "observationsViaObservationInRegion",
+          "cardinality": "MANY",
+          "displayName": "observationsViaObservationInRegion",
+          "linkTypeRid": "ri.ObservationRecord.observation-in-region.GeographicRegion",
           "objectTypeApiName": "GeographicRegion",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "cell",
-          "cardinality": "ONE",
-          "displayName": "cell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.MeshCell.cell-processes-observation.ObservationRecord",
-          "objectTypeApiName": "MeshCell",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gate",
-          "cardinality": "ONE",
-          "displayName": "gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.CharterGate.gate-guards-observation.ObservationRecord",
-          "objectTypeApiName": "CharterGate",
           "status": "ACTIVE"
         }
       ],
@@ -2158,7 +2519,7 @@
         "aliases": [],
         "apiName": "ObservationRecord",
         "datasources": [],
-        "description": "A single observation linking an inequality indicator to a geographic region and data source at a point in time.",
+        "description": "A single inequality observation registered by narashi, linking an indicator to a geographic region and mesh cell at a given point in time.",
         "displayName": "Observation Record",
         "icon": {
           "color": "#2D72D2",
@@ -2168,24 +2529,12 @@
         "pluralDisplayName": "",
         "primaryKey": "observationId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.ObservationRecord.cellId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "confidenceScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ObservationRecord.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2198,18 +2547,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ObservationRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "crossRefHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CrossRefHash",
-            "rid": "ri.ObservationRecord.crossRefHash",
             "status": {
               "type": "active"
             },
@@ -2240,18 +2577,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.ObservationRecord.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2264,24 +2589,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "indicatorId": {
+          "isVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IndicatorId",
-            "rid": "ri.ObservationRecord.indicatorId",
+            "displayName": "IsVerified",
+            "rid": "ri.ObservationRecord.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNormalized": {
+          "observationDate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsNormalized",
-            "rid": "ri.ObservationRecord.isNormalized",
+            "displayName": "ObservationDate",
+            "rid": "ri.ObservationRecord.observationDate",
             "status": {
               "type": "active"
             },
@@ -2300,36 +2625,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
+          "observedValue": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "ObservedAt",
-            "rid": "ri.ObservationRecord.observedAt",
+            "displayName": "ObservedValue",
+            "rid": "ri.ObservationRecord.observedValue",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionId",
-            "rid": "ri.ObservationRecord.regionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceId",
-            "rid": "ri.ObservationRecord.sourceId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePublication": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePublication",
+            "rid": "ri.ObservationRecord.sourcePublication",
             "status": {
               "type": "active"
             },
@@ -2366,54 +2703,176 @@
         "titleProperty": "observationId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "narashiInequalityObservationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "narashiInequalityObservationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.narashi-inequality-observation-to-repository-anchor.InequalityIndicator",
+          "objectTypeApiName": "InequalityIndicator",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "narashiInequalityObservationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "narashiInequalityObservationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.narashi-inequality-observation-to-canonical-parent.InequalityIndicator",
+          "objectTypeApiName": "InequalityIndicator",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNarashi",
-    "description": "A domain ontology for registering, normalizing, and cross-referencing global economic-inequality indicators (Gini, poverty headcount, income share, SDG 10) as content-addressed Datoms across multiple",
+    "description": "A Palantir Foundry ontology for registering, normalizing, and mesh-deploying global economic-inequality observations (Gini, poverty headcount, income share, SDG 10) as content-addressed Kotoba Datoms",
     "displayName": "Narashi Inequality Observation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-narashi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
